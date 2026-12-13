@@ -57,11 +57,16 @@ def test_media_and_schedule():
             "first_comment": "#tag",
         }
     )
-    assert body["postType"] == "MULTIPLE_IMAGES"
+    assert body["postType"] == "CAROUSEL"
     assert body["fileIds"] == ["a", "b"]
     assert body["scheduledAt"] == "2030-01-01T09:00:00+06:00"
     assert body["accountId"] == "1784"
     assert body["firstComment"] == "#tag"
+
+
+def test_several_images_without_carousel():
+    body = build_post_body({"platform": "FACEBOOK", "text": "x", "media_file_ids": "a b"})
+    assert body["postType"] == "MULTIPLE_IMAGES"
 
 
 @pytest.mark.parametrize(

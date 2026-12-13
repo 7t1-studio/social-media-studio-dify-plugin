@@ -102,8 +102,8 @@ parameters:
     label:
       en_US: Post type
     human_description:
-      en_US: 'TEXT, or a media type when media file IDs are given (default: TEXT, IMAGE or MULTIPLE_IMAGES).'
-    llm_description: 'Post type. Defaults to TEXT without media, IMAGE with one file, MULTIPLE_IMAGES with several.'
+      en_US: 'TEXT, or a media type when media file IDs are given (default: TEXT, IMAGE, or CAROUSEL / MULTIPLE_IMAGES for several).'
+    llm_description: 'Post type. Defaults to TEXT without media, IMAGE with one file, and with several CAROUSEL on Instagram, Threads and LinkedIn or MULTIPLE_IMAGES elsewhere.'
     form: llm
     options:
     - value: TEXT

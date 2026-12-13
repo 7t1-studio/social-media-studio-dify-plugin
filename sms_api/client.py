@@ -30,6 +30,8 @@ PLATFORMS = [
     "SLACK",
 ]
 POST_TYPES = ["TEXT", "IMAGE", "MULTIPLE_IMAGES", "VIDEO", "CAROUSEL", "REEL", "STORY"]
+# Platforms whose own name for a post of several images is CAROUSEL.
+CAROUSEL_FIRST = ("INSTAGRAM", "THREADS", "LINKEDIN", "LINKEDIN_PAGE")
 POST_STATUSES = ["SCHEDULED", "POSTED", "FAILED", "PENDING", "PENDING_APPROVAL", "REJECTED", "DRAFT"]
 # Types the API refuses to presign (it would serve them as pages).
 REFUSED_UPLOAD_TYPES = ("text/html", "image/svg+xml", "application/xml", "text/xml")
@@ -160,7 +162,12 @@ def build_post_body(params: dict) -> dict:
     file_ids = split_ids(params.get("media_file_ids"))
     post_type = clean(params.get("post_type")).upper()
     if not post_type:
-        post_type = "TEXT" if not file_ids else ("IMAGE" if len(file_ids) == 1 else "MULTIPLE_IMAGES")
+        if not file_ids:
+            post_type = "TEXT"
+        elif len(file_ids) == 1:
+            post_type = "IMAGE"
+        else:
+            post_type = "CAROUSEL" if platform in CAROUSEL_FIRST else "MULTIPLE_IMAGES"
     if post_type not in POST_TYPES:
         raise SocialMediaStudioError(f"Unknown post type '{post_type}'. Use one of: {', '.join(POST_TYPES)}.")
     if post_type != "TEXT" and not file_ids:
