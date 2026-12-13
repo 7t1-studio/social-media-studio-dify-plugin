@@ -1,0 +1,22 @@
+identity:
+  name: upload_media
+  author: so-me-studio
+  label:
+    en_US: Upload media
+description:
+  human:
+    en_US: 'Upload an image or video to the Social media studio media library and get its file ID.'
+  llm: 'Uploads an image or video file to the media library and returns its fileId, to pass to create_post as media_file_ids.'
+parameters:
+  - name: file
+    type: file
+    required: true
+    label:
+      en_US: File
+    human_description:
+      en_US: 'Image or video to upload.'
+    llm_description: 'The image or video file to upload.'
+    form: llm
+extra:
+  python:
+    source: tools/upload_media.py

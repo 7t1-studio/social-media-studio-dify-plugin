@@ -1,0 +1,32 @@
+identity:
+  author: so-me-studio
+  name: social_media_studio
+  label:
+    en_US: Social media studio
+  description:
+    en_US: Publish and schedule posts on X, LinkedIn, Instagram, Facebook, TikTok, YouTube, Threads, Pinterest, Bluesky, Mastodon and more, and track their status.
+  icon: icon.png
+  tags:
+    - social
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: API key
+    placeholder:
+      en_US: sk_live_...
+    help:
+      en_US: Create an API key in Social media studio under Settings > API. The plan must include API access.
+    url: https://app.so-me.studio/settings/api
+tools:
+  - tools/list_accounts.yaml
+  - tools/create_post.yaml
+  - tools/list_posts.yaml
+  - tools/get_post.yaml
+  - tools/schedule_post.yaml
+  - tools/unschedule_post.yaml
+  - tools/upload_media.yaml
+extra:
+  python:
+    source: provider/social_media_studio.py

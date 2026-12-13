@@ -1,0 +1,117 @@
+identity:
+  name: list_posts
+  author: so-me-studio
+  label:
+    en_US: List posts
+description:
+  human:
+    en_US: 'List posts in the workspace, newest first, with status and link.'
+  llm: 'Lists posts in the workspace, newest first, optionally filtered by status and platform. Returns id, platform, status, scheduledAt, link and failure reason.'
+parameters:
+  - name: status
+    type: select
+    required: false
+    label:
+      en_US: Status
+    human_description:
+      en_US: 'Only posts with this status.'
+    llm_description: 'Optional status filter.'
+    form: llm
+    options:
+    - value: SCHEDULED
+      label:
+        en_US: SCHEDULED
+    - value: POSTED
+      label:
+        en_US: POSTED
+    - value: FAILED
+      label:
+        en_US: FAILED
+    - value: PENDING
+      label:
+        en_US: PENDING
+    - value: PENDING_APPROVAL
+      label:
+        en_US: PENDING_APPROVAL
+    - value: REJECTED
+      label:
+        en_US: REJECTED
+    - value: DRAFT
+      label:
+        en_US: DRAFT
+  - name: platform
+    type: select
+    required: false
+    label:
+      en_US: Platform
+    human_description:
+      en_US: 'Only posts for this platform.'
+    llm_description: 'Optional platform filter.'
+    form: llm
+    options:
+    - value: TWITTER
+      label:
+        en_US: X (Twitter)
+    - value: LINKEDIN
+      label:
+        en_US: LinkedIn profile
+    - value: LINKEDIN_PAGE
+      label:
+        en_US: LinkedIn Page
+    - value: FACEBOOK
+      label:
+        en_US: Facebook
+    - value: INSTAGRAM
+      label:
+        en_US: Instagram
+    - value: TIKTOK
+      label:
+        en_US: TikTok
+    - value: YOUTUBE
+      label:
+        en_US: YouTube
+    - value: THREADS
+      label:
+        en_US: Threads
+    - value: PINTEREST
+      label:
+        en_US: Pinterest
+    - value: BLUESKY
+      label:
+        en_US: Bluesky
+    - value: MASTODON
+      label:
+        en_US: Mastodon
+    - value: GOOGLE_MY_BUSINESS
+      label:
+        en_US: Google Business Profile
+    - value: WORDPRESS
+      label:
+        en_US: WordPress
+    - value: DEV_TO
+      label:
+        en_US: Dev.to
+    - value: DRIBBBLE
+      label:
+        en_US: Dribbble
+    - value: DISCORD
+      label:
+        en_US: Discord
+    - value: SLACK
+      label:
+        en_US: Slack
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: Limit
+    human_description:
+      en_US: 'Posts to return (1 to 100).'
+    llm_description: 'How many posts to return, 1 to 100.'
+    form: llm
+    default: 20
+    min: 1
+    max: 100
+extra:
+  python:
+    source: tools/list_posts.py

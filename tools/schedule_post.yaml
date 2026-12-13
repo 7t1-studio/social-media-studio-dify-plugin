@@ -1,0 +1,31 @@
+identity:
+  name: schedule_post
+  author: so-me-studio
+  label:
+    en_US: Reschedule post
+description:
+  human:
+    en_US: 'Schedule or reschedule a post to a new time.'
+  llm: 'Schedules or reschedules an existing post to the given time.'
+parameters:
+  - name: post_id
+    type: string
+    required: true
+    label:
+      en_US: Post ID
+    human_description:
+      en_US: 'ID of the post.'
+    llm_description: 'The post id.'
+    form: llm
+  - name: scheduled_at
+    type: string
+    required: true
+    label:
+      en_US: Scheduled at
+    human_description:
+      en_US: 'ISO 8601 time with a time zone.'
+    llm_description: 'New publish time, ISO 8601 with a time zone.'
+    form: llm
+extra:
+  python:
+    source: tools/schedule_post.py

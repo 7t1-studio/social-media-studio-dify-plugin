@@ -1,0 +1,22 @@
+identity:
+  name: get_post
+  author: so-me-studio
+  label:
+    en_US: Get post
+description:
+  human:
+    en_US: 'Get one post with its status, link and failure reason.'
+  llm: 'Gets one post by id: status (SCHEDULED, POSTED, FAILED...), scheduled time, link to the live post and failure reason.'
+parameters:
+  - name: post_id
+    type: string
+    required: true
+    label:
+      en_US: Post ID
+    human_description:
+      en_US: 'ID of the post.'
+    llm_description: 'The post id.'
+    form: llm
+extra:
+  python:
+    source: tools/get_post.py

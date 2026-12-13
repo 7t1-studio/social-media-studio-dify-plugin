@@ -1,0 +1,22 @@
+identity:
+  name: unschedule_post
+  author: so-me-studio
+  label:
+    en_US: Unschedule post
+description:
+  human:
+    en_US: 'Take a scheduled post off the schedule.'
+  llm: 'Takes a scheduled post off the schedule so it does not publish. The post stays in the workspace.'
+parameters:
+  - name: post_id
+    type: string
+    required: true
+    label:
+      en_US: Post ID
+    human_description:
+      en_US: 'ID of the post.'
+    llm_description: 'The post id.'
+    form: llm
+extra:
+  python:
+    source: tools/unschedule_post.py
