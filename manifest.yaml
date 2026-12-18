@@ -9,6 +9,10 @@ description:
 icon: icon.png
 tags:
   - social
+network:
+  domains:
+    - api.so-me.studio
+    - 8ceee95d15684ff4afd5e8f0d84e4913.r2.cloudflarestorage.com
 resource:
   memory: 268435456
   permission: {}

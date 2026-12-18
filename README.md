@@ -22,7 +22,7 @@ Publish and schedule social media posts from Dify agents and workflows with [Soc
 2. In Social media studio, open **Settings > API** and create an API key.
 3. In Dify, install the plugin, open **Tools > Social media studio > Authorize** and paste the key. The key is checked with a call to the accounts list.
 
-Connection requirements: the Dify instance must reach `https://api.so-me.studio` over HTTPS; Upload media also sends the file to the storage link the API returns.
+Connection requirements: the Dify instance must reach `https://api.so-me.studio` over HTTPS; Upload media also sends the file to the storage link the API returns, on `8ceee95d15684ff4afd5e8f0d84e4913.r2.cloudflarestorage.com` (Social media studio's Cloudflare R2 storage). Both hosts are declared in `manifest.yaml` (`network.domains`).
 
 ## Usage
 
