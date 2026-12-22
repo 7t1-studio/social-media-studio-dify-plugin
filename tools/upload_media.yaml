@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: 'Upload an image or video to the Social media studio media library and get its file ID.'
-  llm: 'Uploads an image or video file to the media library and returns its fileId, to pass to create_post as media_file_ids.'
+  llm: 'Uploads an image or video file to the media library and returns its fileId, to pass in fileIds of create_post, update_post, create_draft or update_draft.'
 parameters:
   - name: file
     type: file
