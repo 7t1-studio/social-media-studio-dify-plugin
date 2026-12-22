@@ -20,12 +20,85 @@ credentials_for_provider:
       en_US: Create an API key in Social media studio under Settings > API. The plan must include API access.
     url: https://app.so-me.studio/settings/api
 tools:
-  - tools/list_accounts.yaml
-  - tools/create_post.yaml
+  - tools/validate_post_media.yaml
+  - tools/get_media_rules.yaml
   - tools/list_posts.yaml
   - tools/get_post.yaml
+  - tools/create_post.yaml
+  - tools/update_post.yaml
   - tools/schedule_post.yaml
   - tools/unschedule_post.yaml
+  - tools/delete_post.yaml
+  - tools/retry_post.yaml
+  - tools/resubmit_post.yaml
+  - tools/get_calendar_posts.yaml
+  - tools/list_post_comments.yaml
+  - tools/add_post_comment.yaml
+  - tools/update_post_comment.yaml
+  - tools/delete_post_comment.yaml
+  - tools/list_drafts.yaml
+  - tools/get_draft.yaml
+  - tools/create_draft.yaml
+  - tools/update_draft.yaml
+  - tools/delete_draft.yaml
+  - tools/convert_draft.yaml
+  - tools/list_accounts.yaml
+  - tools/get_account.yaml
+  - tools/list_media.yaml
+  - tools/search_media.yaml
+  - tools/get_media_file.yaml
+  - tools/list_media_folders.yaml
+  - tools/list_conversations.yaml
+  - tools/get_messages.yaml
+  - tools/reply_to_conversation.yaml
+  - tools/update_conversation.yaml
+  - tools/list_saved_replies.yaml
+  - tools/list_approvals.yaml
+  - tools/approve_post.yaml
+  - tools/reject_post.yaml
+  - tools/list_team_members.yaml
+  - tools/get_post_analytics.yaml
+  - tools/mark_comments_as_read.yaml
+  - tools/presign_media_upload.yaml
+  - tools/request_media_upload.yaml
+  - tools/get_media_upload.yaml
+  - tools/edit_inbox_message.yaml
+  - tools/delete_inbox_message.yaml
+  - tools/hide_inbox_message.yaml
+  - tools/update_review_comment.yaml
+  - tools/list_pinterest_boards.yaml
+  - tools/list_gmb_locations.yaml
+  - tools/list_discord_channels.yaml
+  - tools/list_slack_channels.yaml
+  - tools/get_tiktok_creator_info.yaml
+  - tools/get_platform_sync_overview.yaml
+  - tools/get_platform_sync_history.yaml
+  - tools/create_platform_sync_rule.yaml
+  - tools/update_platform_sync_rule.yaml
+  - tools/pause_platform_sync_rule.yaml
+  - tools/resume_platform_sync_rule.yaml
+  - tools/delete_platform_sync_rule.yaml
+  - tools/retry_platform_sync_delivery.yaml
+  - tools/cancel_platform_sync_delivery.yaml
+  - tools/list_auto_share_sources.yaml
+  - tools/get_auto_share_source_options.yaml
+  - tools/list_auto_share_rules.yaml
+  - tools/get_auto_share_rule_items.yaml
+  - tools/create_auto_share_rule.yaml
+  - tools/update_auto_share_rule.yaml
+  - tools/set_auto_share_rule_enabled.yaml
+  - tools/run_auto_share_rule_now.yaml
+  - tools/delete_auto_share_rule.yaml
+  - tools/get_analytics_overview.yaml
+  - tools/get_top_posts.yaml
+  - tools/get_account_analytics.yaml
+  - tools/get_account_content_analytics.yaml
+  - tools/get_inbox_overview.yaml
+  - tools/search_inbox_messages.yaml
+  - tools/react_to_message.yaml
+  - tools/send_private_reply.yaml
+  - tools/assign_conversation.yaml
+  - tools/update_conversations_bulk.yaml
   - tools/upload_media.yaml
 extra:
   python:

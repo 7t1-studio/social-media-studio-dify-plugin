@@ -2,7 +2,7 @@
 
 This plugin connects Dify to Social media studio (https://so-me.studio), operated by Seventy One Studio.
 
-**What it sends.** When a tool runs, the plugin sends to the Social media studio API (`https://api.so-me.studio`) only what that tool needs: the post text, platform, account ID, schedule time, first comment and media file IDs (Create post, Reschedule post), a post ID (Get post, Unschedule post), filters (List posts, List connected accounts), or the file you attach (Upload media, which is stored in your Social media studio media library through a signed upload link). Posts you create are published to the social networks you choose.
+**What it sends.** When a tool runs, the plugin sends to Social media studio (`https://api.so-me.studio`, the MCP endpoint `/mcp/posting` and, for the key check and Upload media, the REST API) only that tool's parameters: for example post text, platforms, account IDs, schedule times and media file IDs, a post or conversation ID, a reply text, or filters. Upload media sends the file you attach, which is stored in your Social media studio media library through a signed upload link. Posts and replies you create are published to the social networks you choose.
 
 **Credentials.** Your API key is stored by Dify as a secret credential and sent only in the `X-API-Key` header to `https://api.so-me.studio`. The plugin does not log it.
 

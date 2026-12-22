@@ -1,21 +1,11 @@
-from .client import (
-    PLATFORMS,
-    POST_STATUSES,
-    POST_TYPES,
-    SocialMediaStudioClient,
-    SocialMediaStudioError,
-    build_post_body,
-    clean,
-    post_summary,
-)
+from .client import SocialMediaStudioClient, SocialMediaStudioError, clean
+from .mcp import build_arguments, call_tool, catalog
 
 __all__ = [
-    "PLATFORMS",
-    "POST_STATUSES",
-    "POST_TYPES",
     "SocialMediaStudioClient",
     "SocialMediaStudioError",
-    "build_post_body",
+    "build_arguments",
+    "call_tool",
+    "catalog",
     "clean",
-    "post_summary",
 ]
