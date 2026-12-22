@@ -210,3 +210,18 @@ def test_tool_errors_and_http_errors_are_readable():
     session = FakeMcpSession(FakeMcpResponse(200, {"jsonrpc": "2.0", "id": 1, "error": {"code": -32602, "message": "Unknown tool"}}))
     with pytest.raises(SocialMediaStudioError, match="Unknown tool"):
         call_tool("k", "nope", {}, session=session)
+
+
+def test_dify_loads_exactly_one_tool_class_from_every_tool_file():
+    """Dify refuses a tool file with two Tool subclasses in it (an imported base class counts)."""
+    from dify_plugin import Tool
+    from dify_plugin.core.utils.class_loader import load_single_subclass_from_source
+
+    provider = yaml.safe_load((ROOT / "provider" / "social_media_studio.yaml").read_text())
+    for tool_file in provider["tools"]:
+        source = yaml.safe_load((ROOT / tool_file).read_text())["extra"]["python"]["source"]
+        load_single_subclass_from_source(
+            module_name=source.removesuffix(".py").replace("/", "."),
+            script_path=str(ROOT / source),
+            parent_type=Tool,
+        )
